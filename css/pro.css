@@ -1,0 +1,30 @@
+/* Μνημόνιο Τσέπης Pro — πρόσθετα στυλ (SOS dial + φωνητική αναζήτηση) */
+.pro-voice{
+  display:block;width:100%;margin:10px 0 4px;min-height:46px;border-radius:12px;
+  border:1px solid var(--line,#2a3a5a);background:var(--card,#13203a);color:var(--ink,#eaf2ff);
+  font-weight:700;font-size:.9rem;cursor:pointer;
+}
+.pro-voice.listening{background:#dc2626;color:#fff;border-color:#dc2626;animation:proPulse 1s infinite}
+.pro-voice:disabled{opacity:.5;cursor:default}
+@keyframes proPulse{0%,100%{opacity:1}50%{opacity:.65}}
+.pro-sos-fab{
+  position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:80;
+  width:56px;height:56px;border-radius:50%;border:0;background:#dc2626;color:#fff;
+  font-weight:800;font-size:.82rem;letter-spacing:.5px;box-shadow:0 6px 20px rgba(220,38,38,.5);cursor:pointer;
+}
+.pro-sos-fab:active{transform:scale(.94)}
+.pro-sos-ov{position:fixed;inset:0;background:#000a;z-index:110;backdrop-filter:blur(2px)}
+.pro-sos-sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:120;background:var(--bg-2,#0f1a2e);
+  border-radius:20px 20px 0 0;border-top:3px solid #dc2626;padding:14px 16px calc(20px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:9px;box-shadow:0 -10px 40px rgba(0,0,0,.5);
+}
+.pro-sos-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--ink,#eaf2ff);font-size:1rem;margin-bottom:2px}
+.pro-sos-x{background:none;border:0;color:var(--muted,#9aa3b2);font-size:1.6rem;line-height:1;cursor:pointer;padding:0 6px}
+.pro-sos-btn{
+  display:flex;justify-content:space-between;align-items:center;text-decoration:none;
+  background:#dc2626;color:#fff;font-weight:800;font-size:1.3rem;padding:14px 18px;border-radius:12px;
+}
+.pro-sos-btn small{font-weight:600;font-size:.8rem;opacity:.92}
+.pro-sos-btn:active{transform:scale(.98)}
+.hidden{display:none!important}

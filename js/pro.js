@@ -4,14 +4,15 @@
 (function () {
   "use strict";
   document.title = "Μνημόνιο Τσέπης Pro — Περιπολικό";
+  var MIC = '<svg class="pro-mic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/></svg>';
 
   /* ---------- SOS dial ---------- */
   function buildSOS() {
     if (document.getElementById("proSosFab")) return;
-    const fab = document.createElement("button");
+    var fab = document.createElement("button");
     fab.id = "proSosFab"; fab.type = "button"; fab.className = "pro-sos-fab";
     fab.setAttribute("aria-label", "Κλήση έκτακτης ανάγκης"); fab.textContent = "SOS";
-    const sheet = document.createElement("div");
+    var sheet = document.createElement("div");
     sheet.id = "proSosSheet"; sheet.className = "pro-sos-sheet hidden";
     sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-label", "Κλήσεις έκτακτης ανάγκης");
     sheet.innerHTML =
@@ -20,11 +21,11 @@
       '<a class="pro-sos-btn" href="tel:166">166 <small>ΕΚΑΒ</small></a>' +
       '<a class="pro-sos-btn" href="tel:112">112 <small>Έκτακτα (ΕΕ)</small></a>' +
       '<a class="pro-sos-btn" href="tel:199">199 <small>Πυροσβεστική</small></a>';
-    const ov = document.createElement("div");
+    var ov = document.createElement("div");
     ov.id = "proSosOv"; ov.className = "pro-sos-ov hidden";
     document.body.appendChild(ov); document.body.appendChild(sheet); document.body.appendChild(fab);
-    const open = () => { sheet.classList.remove("hidden"); ov.classList.remove("hidden"); };
-    const close = () => { sheet.classList.add("hidden"); ov.classList.add("hidden"); };
+    var open = function () { sheet.classList.remove("hidden"); ov.classList.remove("hidden"); };
+    var close = function () { sheet.classList.add("hidden"); ov.classList.add("hidden"); };
     fab.addEventListener("click", open);
     ov.addEventListener("click", close);
     sheet.querySelector("#proSosX").addEventListener("click", close);
@@ -33,22 +34,22 @@
   /* ---------- voice search ---------- */
   function speechAvailable() { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
   function attachVoice() {
-    const hs = document.getElementById("homeSearch");
+    var hs = document.getElementById("homeSearch");
     if (!hs || document.getElementById("proVoiceBtn")) return;
-    const btn = document.createElement("button");
+    var btn = document.createElement("button");
     btn.type = "button"; btn.id = "proVoiceBtn"; btn.className = "pro-voice";
-    btn.innerHTML = speechAvailable() ? "🎤 Φωνητική αναζήτηση" : "🎤 Φωνή (μη διαθέσιμη)";
+    btn.innerHTML = speechAvailable() ? MIC + " Φωνητική αναζήτηση" : MIC + " Φωνή (μη διαθέσιμη)";
     if (!speechAvailable()) btn.disabled = true;
-    const anchor = document.getElementById("homeSearchResults") || hs;
+    var anchor = document.getElementById("homeSearchResults") || hs;
     anchor.insertAdjacentElement("afterend", btn);
-    btn.addEventListener("click", () => {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    btn.addEventListener("click", function () {
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) return;
-      const rec = new SR(); rec.lang = "el-GR"; rec.interimResults = false; rec.maxAlternatives = 1;
-      btn.classList.add("listening"); btn.innerHTML = "🎤 Ακούω… μίλα τώρα";
-      const done = () => { btn.classList.remove("listening"); btn.innerHTML = "🎤 Φωνητική αναζήτηση"; };
-      rec.onresult = (e) => {
-        const t = e.results[0][0].transcript;
+      var rec = new SR(); rec.lang = "el-GR"; rec.interimResults = false; rec.maxAlternatives = 1;
+      btn.classList.add("listening"); btn.innerHTML = MIC + " Ακούω… μίλα τώρα";
+      var done = function () { btn.classList.remove("listening"); btn.innerHTML = MIC + " Φωνητική αναζήτηση"; };
+      rec.onresult = function (e) {
+        var t = e.results[0][0].transcript;
         hs.value = t; hs.dispatchEvent(new Event("input", { bubbles: true })); hs.focus(); done();
       };
       rec.onerror = done; rec.onend = done;
@@ -57,14 +58,12 @@
   }
 
   /* ---------- re-attach after each v2 render ---------- */
-  let t = null;
-  function enhance() { clearTimeout(t); t = setTimeout(() => { attachVoice(); }, 60); }
+  var t = null;
+  function enhance() { clearTimeout(t); t = setTimeout(function () { attachVoice(); }, 60); }
   function start() {
     buildSOS(); attachVoice();
-    const main = document.getElementById("appMain");
-    if (main && window.MutationObserver) {
-      new MutationObserver(enhance).observe(main, { childList: true, subtree: true });
-    }
+    var main = document.getElementById("appMain");
+    if (main && window.MutationObserver) new MutationObserver(enhance).observe(main, { childList: true, subtree: true });
     window.addEventListener("hashchange", enhance);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);

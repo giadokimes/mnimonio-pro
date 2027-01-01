@@ -3,8 +3,8 @@
    Precache: μόνο ελαφρύ κέλυφος + ελαφρύ ευρετήριο (χωρίς τα 197 KB verbatim chunks).
    Τα verbatim chunks φορτώνονται on-demand και αποθηκεύονται δυναμικά στο RUNTIME cache. */
 
-const CACHE_SHELL = "mnimpro-shell-v1";
-const CACHE_CHUNKS = "mnimpro-chunks-v1";
+const CACHE_SHELL = "mnimpro-shell-v2";
+const CACHE_CHUNKS = "mnimpro-chunks-v2";
 
 const SHELL_ASSETS = [
   "./",
@@ -28,7 +28,8 @@ const SHELL_ASSETS = [
   "./js/search.js",
   "./js/app.js",
   "./js/pro.js",
-  "./css/pro.css"
+  "./css/pro.css",
+  "./css/upgrade.css"
 ];
 
 self.addEventListener("install", (event) => {

@@ -1,0 +1,15 @@
+/* Μνημόνιο Τσέπης Pro — upgrade layer (refinement over v2 base). */
+html{ -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; text-rendering:optimizeLegibility; }
+:focus{ outline:none; }
+:focus-visible{ outline:2px solid var(--accent,#f59e0b); outline-offset:2px; border-radius:8px; }
+.pro-voice{ display:inline-flex; align-items:center; justify-content:center; gap:8px; }
+.pro-voice .pro-mic{ flex:0 0 auto; }
+.topic-tile,.recent-chip,.sc-row,.ctab,.spill,.tb-btn,.q-opt,.ext-chip,.link-btn,.back-btn,.next-btn{
+  transition:transform .15s cubic-bezier(.2,.7,.3,1), box-shadow .2s ease, background-color .2s ease, border-color .2s ease;
+}
+.topic-tile:active,.recent-chip:active,.q-opt:active,.ext-chip:active{ transform:scale(.97); }
+.card,.topic-tile,.sc-row{ will-change:transform; }
+*{ scrollbar-width:thin; }
+*::-webkit-scrollbar{ width:8px; height:8px; }
+*::-webkit-scrollbar-thumb{ background:rgba(148,163,184,.35); border-radius:8px; }
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{ animation:none!important; transition:none!important; } }
